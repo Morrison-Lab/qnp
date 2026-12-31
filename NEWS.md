@@ -1,3 +1,9 @@
+# qnp 0.0.0.9007
+
+* The documentation check (`R-check-docs.yml`) now calls the shared `check-extra.yml` workflow
+  in [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) instead of carrying its own copy.
+  It checks the same files as before.
+
 # qnp 0.0.0.9006
 
 * The README links the decision to keep `{qnp}` separate from the notes sites (#14).
