@@ -153,7 +153,7 @@
     "href": "vignettes/quarto_vignette.html#basic-example",
     "title": "Quarto Vignette Example",
     "section": "\n3 Basic Example",
-    "text": "3 Basic Example\nHere’s a basic example using the package:\n\nCode# Create some sample data\nsample_data &lt;- c(1, 2, 3, 4, 5, 10, 15, 20)\n\n# Plot it, interactively in HTML output\np &lt;- ggplot2::ggplot(\n  data.frame(index = seq_along(sample_data), value = sample_data),\n  ggplot2::aes(index, value)\n) +\n  ggplot2::geom_point()\n\ninteractive_plot(\n  plot = p,\n  alt = \"Scatterplot of the sample values by index\"\n)",
+    "text": "3 Basic Example\nHere’s a basic example using the package:\n\nCode# Create some sample data\nsample_data &lt;- c(1, 2, 3, 4, 5, 10, 15, 20)\n\n# Plot it, interactively in HTML output\np &lt;- ggplot2::ggplot(\n  data.frame(index = seq_along(sample_data), value = sample_data),\n  ggplot2::aes(index, value)\n) +\n  ggplot2::geom_point()\n\ninteractive_plot(\n  plot = p,\n  alt = \"Scatterplot of the sample values by index\"\n)\n#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula\n#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -370,7 +370,7 @@
     "href": "vignettes/articles/quarto_article.html",
     "title": "Advanced Quarto Article",
     "section": "",
-    "text": "UC Davis Seroepidemiology Research Group (UCD-SERG)\n\n2026-11-11\nCodelibrary(qnp)",
+    "text": "UC Davis Seroepidemiology Research Group (UCD-SERG)\n\n2026-12-31\nCodelibrary(qnp)",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -422,7 +422,7 @@
     "href": "vignettes/articles/quarto_article.html#working-with-package-functions",
     "title": "Advanced Quarto Article",
     "section": "\n4 Working with Package Functions",
-    "text": "4 Working with Package Functions\nHere’s how to use interactive_plot() with a different plot:\n\nCodep_line &lt;- ggplot2::ggplot(\n  data.frame(index = 1:5, value = c(5, 10, 15, 20, 25)),\n  ggplot2::aes(index, value)\n) +\n  ggplot2::geom_line()\n\ninteractive_plot(\n  plot = p_line,\n  alt = \"Line plot of five increasing values\"\n)",
+    "text": "4 Working with Package Functions\nHere’s how to use interactive_plot() with a different plot:\n\nCodep_line &lt;- ggplot2::ggplot(\n  data.frame(index = 1:5, value = c(5, 10, 15, 20, 25)),\n  ggplot2::aes(index, value)\n) +\n  ggplot2::geom_line()\n\ninteractive_plot(\n  plot = p_line,\n  alt = \"Line plot of five increasing values\"\n)\n#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula\n#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -720,7 +720,7 @@
     "href": "vignettes/getting-started.html#basic-usage",
     "title": "Getting Started",
     "section": "\n2 Basic Usage",
-    "text": "2 Basic Usage\ninteractive_plot() makes a ggplot interactive in HTML output and leaves it unchanged in other output formats. The alt argument gives a text alternative for screen readers:\n\nCodelibrary(ggplot2)\n\np &lt;- ggplot(mtcars, aes(wt, mpg)) +\n  geom_point()\n\ninteractive_plot(\n  plot = p,\n  alt = \"Scatterplot of fuel economy versus car weight\"\n)",
+    "text": "2 Basic Usage\ninteractive_plot() makes a ggplot interactive in HTML output and leaves it unchanged in other output formats. The alt argument gives a text alternative for screen readers:\n\nCodelibrary(ggplot2)\n\np &lt;- ggplot(mtcars, aes(wt, mpg)) +\n  geom_point()\n\ninteractive_plot(\n  plot = p,\n  alt = \"Scatterplot of fuel economy versus car weight\"\n)\n#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula\n#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -744,7 +744,7 @@
     "href": "CITATION.html",
     "title": "Citation",
     "section": "",
-    "text": "Citation\nTo cite package ‘qnp’ in publications use:\n\nMorrison D (2026). qnp: Plots for Quarto Notes. R package version 0.0.0.9006, https://github.com/Morrison-Lab/qnp.",
+    "text": "Citation\nTo cite package ‘qnp’ in publications use:\n\nMorrison D (2026). qnp: Plots for Quarto Notes. R package version 0.0.0.9007, https://github.com/Morrison-Lab/qnp.",
     "crumbs": [
       "Documentation",
       "Citation"
@@ -797,9 +797,9 @@
   {
     "objectID": "NEWS.html",
     "href": "NEWS.html",
-    "title": "qnp 0.0.0.9006",
+    "title": "qnp 0.0.0.9007",
     "section": "",
-    "text": "qnp 0.0.0.9006\n\nThe README links the decision to keep {qnp} separate from the notes sites (#14).\n\n\n\nqnp 0.0.0.9005\n\nscale_colour_morrison() and scale_fill_morrison() now accept 8 to 11 groups, using the rcartocolor \"Safe\" palette without its grey, with a warning that colour alone does not separate that many groups. All colours change at the switch from 7 to 8 groups. More than 11 groups is an error. The scales now pass ... to ggplot2::discrete_scale() instead of to the ggokabeito scales, so alpha is no longer accepted (#13). The decision and the colorblind comparison behind it are in the decision record.\n\n\n\nqnp 0.0.0.9004\n\nscale_colour_morrison() and scale_fill_morrison() now call the ggokabeito package’s Okabe-Ito scales instead of using a typed-out vector of colours. The colours and their order do not change (#11).\n\n\n\nqnp 0.0.0.9003\n\nNew theme_morrison(), scale_colour_morrison() and scale_fill_morrison(): a ggplot2 theme (from the rme notes, with the sites’ page colours) and an Okabe-Ito colorblind-safe palette shared by the notes sites (#9).\nR CMD check no longer reports the vignettes/macros/.claude directory of the macros submodule as a hidden directory.\nThe documentation check no longer fails when a newer roxygen2 only rewrites the Config/roxygen2/version or RoxygenNote field in DESCRIPTION. It still fails on any other change to DESCRIPTION, NAMESPACE, or man/.\nReset the version to 0.0.0.9000. The package template’s inherited 1.0.2.x version was never a release of {qnp}.\ninteractive_plot() now errors if alt is missing, empty, or not a single string, in every output format, so a figure cannot ship without alt text.\nCreated {qnp} (“quarto-notes plots”) from the Morrison-Lab/rpt package template.\nAdded interactive_plot(), which renders a {ggplot2} plot as an interactive {plotly} widget with a text alternative (alt) in HTML output, and returns the plot unchanged in other output formats.",
+    "text": "qnp 0.0.0.9007\n\nThe documentation check (R-check-docs.yml) now calls the shared check-extra.yml workflow in Morrison-Lab/gha instead of carrying its own copy. It checks the same files as before.\n\n\n\nqnp 0.0.0.9006\n\nThe README links the decision to keep {qnp} separate from the notes sites (#14).\n\n\n\nqnp 0.0.0.9005\n\nscale_colour_morrison() and scale_fill_morrison() now accept 8 to 11 groups, using the rcartocolor \"Safe\" palette without its grey, with a warning that colour alone does not separate that many groups. All colours change at the switch from 7 to 8 groups. More than 11 groups is an error. The scales now pass ... to ggplot2::discrete_scale() instead of to the ggokabeito scales, so alpha is no longer accepted (#13). The decision and the colorblind comparison behind it are in the decision record.\n\n\n\nqnp 0.0.0.9004\n\nscale_colour_morrison() and scale_fill_morrison() now call the ggokabeito package’s Okabe-Ito scales instead of using a typed-out vector of colours. The colours and their order do not change (#11).\n\n\n\nqnp 0.0.0.9003\n\nNew theme_morrison(), scale_colour_morrison() and scale_fill_morrison(): a ggplot2 theme (from the rme notes, with the sites’ page colours) and an Okabe-Ito colorblind-safe palette shared by the notes sites (#9).\nR CMD check no longer reports the vignettes/macros/.claude directory of the macros submodule as a hidden directory.\nThe documentation check no longer fails when a newer roxygen2 only rewrites the Config/roxygen2/version or RoxygenNote field in DESCRIPTION. It still fails on any other change to DESCRIPTION, NAMESPACE, or man/.\nReset the version to 0.0.0.9000. The package template’s inherited 1.0.2.x version was never a release of {qnp}.\ninteractive_plot() now errors if alt is missing, empty, or not a single string, in every output format, so a figure cannot ship without alt text.\nCreated {qnp} (“quarto-notes plots”) from the Morrison-Lab/rpt package template.\nAdded interactive_plot(), which renders a {ggplot2} plot as an interactive {plotly} widget with a text alternative (alt) in HTML output, and returns the plot unchanged in other output formats.",
     "crumbs": [
       "Documentation",
       "News"
