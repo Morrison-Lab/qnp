@@ -1,3 +1,8 @@
+# qnp 0.0.0.9008
+
+* The workflows now name each action from outside the lab by its full commit,
+  with the version in a comment, so an action's owner cannot change the code that they run.
+
 # qnp 0.0.0.9007
 
 * The documentation check (`R-check-docs.yml`) now calls the shared `check-extra.yml` workflow
