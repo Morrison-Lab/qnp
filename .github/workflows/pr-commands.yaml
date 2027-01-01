@@ -133,6 +133,11 @@ jobs:
             exit 0
           fi
           git apply --index --include='man/*' --include=NAMESPACE "$patch_file"
+          # --include reads only a rename's new name, so check the old names too.
+          if ! git diff --cached --no-renames --quiet -- . ':(exclude)man' ':(exclude)NAMESPACE'; then
+            echo "::error::The patch changes files other than man/ and NAMESPACE."
+            exit 1
+          fi
           git config --local user.name "$GITHUB_ACTOR"
           git config --local user.email "$GITHUB_ACTOR@users.noreply.github.com"
           git commit -m 'Document'
@@ -240,6 +245,11 @@ jobs:
             exit 0
           fi
           git apply --index --include='*.R' "$patch_file"
+          # --include reads only a rename's new name, so check the old names too.
+          if ! git diff --cached --no-renames --quiet -- . ':(exclude)*.R'; then
+            echo "::error::The patch changes files other than the .R files."
+            exit 1
+          fi
           git config --local user.name "$GITHUB_ACTOR"
           git config --local user.email "$GITHUB_ACTOR@users.noreply.github.com"
           git commit -m 'Style'
