@@ -1,3 +1,12 @@
+# qnp 0.0.0.9012
+
+* The documentation site is now built by the shared `altdoc-multiversion-docs.yml` workflow
+  in [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) instead of this package's own copy.
+  One job builds the site with a token that can only read, and a second job deploys it.
+  A pull request's preview is now removed when the pull request closes,
+  the navbar shows the version beside the title,
+  and a prerelease no longer gets a folder of its own on the site.
+
 # qnp 0.0.0.9011
 
 * The `/document` and `/style` comment commands now refuse to push when someone resets the branch while they run,
