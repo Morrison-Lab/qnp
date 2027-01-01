@@ -1,3 +1,9 @@
+# qnp 0.0.0.9009
+
+* The workflows now ask for only the permissions that they need.
+  Apart from the Copilot setup, the checkout step no longer stores the job's token.
+  A new check, `lint-workflows.yml`, fails a pull request that brings such a problem back.
+
 # qnp 0.0.0.9008
 
 * The workflows now name each action from outside the lab by its full commit,

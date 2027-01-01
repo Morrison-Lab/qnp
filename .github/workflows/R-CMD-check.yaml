@@ -7,11 +7,14 @@ on:
 
 name: R-CMD-check.yaml
 
+permissions:
+  contents: read
+
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
     timeout-minutes: 50
-    container: ${{ matrix.config.os == 'ubuntu-latest' && 'rocker/verse:latest' || null }}
+    container: ${{ matrix.config.os == 'ubuntu-latest' && 'rocker/verse:latest' || null }}  # zizmor: ignore[unpinned-images] tracks the current R release on purpose
 
     name: ${{ matrix.config.os }} (${{ matrix.config.r }})
 
@@ -32,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
+          persist-credentials: false
           submodules: recursive
 
       - uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
