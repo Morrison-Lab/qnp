@@ -119,6 +119,7 @@ jobs:
           path: ${{ runner.temp }}/patch
 
       - name: Commit the patch
+        id: commit
         env:
           PATCHED_HEAD: ${{ needs.document.outputs.head }}
         run: |
@@ -128,16 +129,29 @@ jobs:
             echo "::error::The branch changed while /document ran. Post /document again."
             exit 1
           fi
+          # Push only while the branch still ends at that commit. An ordinary push
+          # would bring back commits that someone removed in the meantime.
+          remote_ref="$(git config "branch.$(git branch --show-current).merge")"
+          echo "lease=--force-with-lease=$remote_ref:$PATCHED_HEAD" >> "$GITHUB_OUTPUT"
           if [ ! -s "$patch_file" ]; then
             echo "::notice::/document changed no files."
             exit 0
           fi
-          git apply --index --include='man/*' --include=NAMESPACE "$patch_file"
-          # --include reads only a rename's new name, so check the old names too.
-          if ! git diff --cached --no-renames --quiet -- . ':(exclude)man' ':(exclude)NAMESPACE'; then
-            echo "::error::The patch changes files other than man/ and NAMESPACE."
-            exit 1
-          fi
+          git apply --index "$patch_file"
+          # With --no-renames, a renamed file lists its old name and its new one.
+          # A branch's .gitmodules can hide a moved submodule unless git is told otherwise.
+          git diff --cached --no-renames --ignore-submodules=none --name-only -z \
+            > "$RUNNER_TEMP/changed-paths"
+          # In a UTF-8 locale, read skips the entry after a name that ends in part of a character.
+          while LC_ALL=C IFS= read -r -d '' path; do
+            case "$path" in
+              man/*|NAMESPACE) ;;
+              *)
+                echo "::error::The patch changes files other than man/ and NAMESPACE."
+                exit 1
+                ;;
+            esac
+          done < "$RUNNER_TEMP/changed-paths"
           git config --local user.name "$GITHUB_ACTOR"
           git config --local user.email "$GITHUB_ACTOR@users.noreply.github.com"
           git commit -m 'Document'
@@ -145,6 +159,7 @@ jobs:
       - uses: r-lib/actions/pr-push@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
+          args: ${{ steps.commit.outputs.lease }}
 
   style:
     if: ${{ github.event.issue.pull_request && (github.event.comment.author_association == 'MEMBER' || github.event.comment.author_association == 'OWNER') && startsWith(github.event.comment.body, '/style') }}
@@ -231,6 +246,7 @@ jobs:
           path: ${{ runner.temp }}/patch
 
       - name: Commit the patch
+        id: commit
         env:
           PATCHED_HEAD: ${{ needs.style.outputs.head }}
         run: |
@@ -240,16 +256,29 @@ jobs:
             echo "::error::The branch changed while /style ran. Post /style again."
             exit 1
           fi
+          # Push only while the branch still ends at that commit. An ordinary push
+          # would bring back commits that someone removed in the meantime.
+          remote_ref="$(git config "branch.$(git branch --show-current).merge")"
+          echo "lease=--force-with-lease=$remote_ref:$PATCHED_HEAD" >> "$GITHUB_OUTPUT"
           if [ ! -s "$patch_file" ]; then
             echo "::notice::/style changed no files."
             exit 0
           fi
-          git apply --index --include='*.R' "$patch_file"
-          # --include reads only a rename's new name, so check the old names too.
-          if ! git diff --cached --no-renames --quiet -- . ':(exclude)*.R'; then
-            echo "::error::The patch changes files other than the .R files."
-            exit 1
-          fi
+          git apply --index "$patch_file"
+          # With --no-renames, a renamed file lists its old name and its new one.
+          # A branch's .gitmodules can hide a moved submodule unless git is told otherwise.
+          git diff --cached --no-renames --ignore-submodules=none --name-only -z \
+            > "$RUNNER_TEMP/changed-paths"
+          # In a UTF-8 locale, read skips the entry after a name that ends in part of a character.
+          while LC_ALL=C IFS= read -r -d '' path; do
+            case "$path" in
+              *.R) ;;
+              *)
+                echo "::error::The patch changes files other than the .R files."
+                exit 1
+                ;;
+            esac
+          done < "$RUNNER_TEMP/changed-paths"
           git config --local user.name "$GITHUB_ACTOR"
           git config --local user.email "$GITHUB_ACTOR@users.noreply.github.com"
           git commit -m 'Style'
@@ -257,3 +286,4 @@ jobs:
       - uses: r-lib/actions/pr-push@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
+          args: ${{ steps.commit.outputs.lease }}

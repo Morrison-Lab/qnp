@@ -1,3 +1,8 @@
+# qnp 0.0.0.9011
+
+* The `/document` and `/style` comment commands now refuse to push when someone resets the branch while they run,
+  and stop when the patch changes any file other than the ones that the command writes.
+
 # qnp 0.0.0.9010
 
 * The `/document` and `/style` comment commands no longer run a pull request's code with a token that can write.
